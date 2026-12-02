@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">MACHINE LEARNING PROJECT</p>
+    <h1>Student Result<br><span>Prediction System</span></h1>
+    <p class="sub">Enter academic details to estimate a student's expected marks and view improvement suggestions.</p>
+  </div>
+  <div class="hero-icon">📊</div>
+</section>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<div class="layout">
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">STUDENT DETAILS</p><h2>Predict performance</h2></div><span class="pill">ML powered</span></div>
+    <form method="POST">
+      <label>Student name<input name="student_name" placeholder="Enter student name" required></label>
+      <div class="form-grid">
+        <label>Attendance (%)<input type="number" name="attendance" min="0" max="100" step="0.1" placeholder="e.g. 85" required></label>
+        <label>Assignment score (%)<input type="number" name="assignment" min="0" max="100" step="0.1" placeholder="e.g. 78" required></label>
+        <label>Midterm marks (%)<input type="number" name="midterm" min="0" max="100" step="0.1" placeholder="e.g. 65" required></label>
+        <label>Previous performance (%)<input type="number" name="previous" min="0" max="100" step="0.1" placeholder="e.g. 70" required></label>
+        <label class="wide">Daily study hours<input type="number" name="study_hours" min="0" max="16" step="0.5" placeholder="e.g. 3" required></label>
+      </div>
+      <button type="submit">Generate prediction <span>→</span></button>
+    </form>
+  </section>
+  <aside class="side">
+    <div class="mini-card"><p class="eyebrow">MODEL DETAILS</p><h3>Random Forest Regressor</h3><p>Uses five academic features to estimate marks.</p></div>
+    <div class="mini-card metric"><p class="eyebrow">DEMO MODEL METRICS</p><div class="metric-row"><strong>{{ metrics.mae }}</strong><span>MAE</span></div><div class="metric-row"><strong>{{ metrics.r2 }}</strong><span>R² score</span></div><small>Measured on generated demo data; not a real-world accuracy guarantee.</small></div>
+    <div class="note">ⓘ This is an educational estimate, not an official result or a guarantee of passing.</div>
+  </aside>
+</div>
+{% endblock %}
