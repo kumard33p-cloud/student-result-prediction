@@ -1,1 +1,19 @@
-
+{% extends "base.html" %}
+{% block content %}
+<section class="hero compact"><div><p class="eyebrow">PREDICTION REPORT</p><h1>Result for <span>{{ name }}</span></h1><p class="sub">The model's estimated performance is shown below.</p></div><div class="hero-icon">✨</div></section>
+<div class="result-grid">
+  <section class="panel score-panel">
+    <p class="eyebrow">PREDICTED MARKS</p>
+    <div class="score">{{ predicted }}<small>/100</small></div>
+    <div class="meter"><div style="width: {{ predicted }}%"></div></div>
+    <span class="status">{{ category }}</span>
+    <p class="disclaimer">This is an estimate generated from demo-trained synthetic data. It must not be treated as an actual examination result.</p>
+    <a class="button-link" href="/">Predict another student →</a>
+  </section>
+  <section class="panel">
+    <p class="eyebrow">PERSONALISED STUDY TIPS</p><h2>Ways to improve</h2>
+    <ul class="tips">{% for tip in tips %}<li>{{ tip }}</li>{% endfor %}</ul>
+  </section>
+</div>
+<div class="note">Model evaluation on its synthetic test dataset: MAE {{ metrics.mae }} and R² {{ metrics.r2 }}. These metrics do not represent performance on real student data.</div>
+{% endblock %}
