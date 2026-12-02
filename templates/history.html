@@ -1,1 +1,11 @@
-
+{% extends "base.html" %}
+{% block content %}
+<section class="hero compact"><div><p class="eyebrow">SAVED RECORDS</p><h1>Prediction <span>History</span></h1><p class="sub">Latest 50 predictions saved on this computer.</p></div><div class="hero-icon">🗂️</div></section>
+<section class="panel table-panel">
+{% if rows %}
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Attendance</th><th>Predicted marks</th><th>Category</th><th>Date</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.student_name }}</td><td>{{ row.attendance }}%</td><td><b>{{ row.predicted_marks }}</b></td><td>{{ row.category }}</td><td>{{ row.created_at }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">No predictions yet. Add a student from the Predict page.</p>{% endif %}
+</section>
+{% endblock %}
